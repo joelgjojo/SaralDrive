@@ -41,7 +41,7 @@ const steps:{id:Screen;label:string;short:string}[]=[{id:'eligibility',label:'El
 const order:Screen[]=['home',...steps.map(s=>s.id),'status'];
 const nextOf=(s:Screen)=>order[Math.min(order.indexOf(s)+1,order.length-1)];
 const previousOf=(s:Screen)=>order[Math.max(order.indexOf(s)-1,0)];
-const canEnter=(target:Screen,data:FormData,docs:Docs)=>{if(target==='home'||target==='eligibility')return true;if(!isAgeEligible(data.age)||data.resident!=='Yes')return false;if(['application','documents','review','payment','practice','status'].includes(target)&&!isVehicleAvailable(data.age,data.vehicle))return false;if(['review','payment','practice','status'].includes(target)&&!Object.values(docs).every(d=>d.status==='accepted'))return false;return true};
+const canEnter=(target:Screen,data:FormData,docs:Docs)=>{if(target==='home'||target==='eligibility')return true;if(!isAgeEligible(data.age)||data.resident!=='Yes')return false;if(['documents','review','payment','practice','status'].includes(target)&&!isVehicleAvailable(data.age,data.vehicle))return false;if(['review','payment','practice','status'].includes(target)&&!Object.values(docs).every(d=>d.status==='accepted'))return false;return true};
 const formatBytes=(bytes?:number)=>bytes==null?'':bytes<1024*1024?`${Math.max(1,Math.round(bytes/1024))} KB`:`${(bytes/(1024*1024)).toFixed(1)} MB`;
 const fileType=(file:File)=>file.type||file.name.split('.').pop()?.toUpperCase()||'FILE';
 
