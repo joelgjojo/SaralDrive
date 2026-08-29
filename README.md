@@ -11,6 +11,8 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+Run the focused eligibility regression checks with `npm run test:eligibility`.
+
 ## Product flow
 
 Landing → eligibility → requirements → application type → synthetic documents → review → clearly labeled mock payment → practice question → status / next action.
